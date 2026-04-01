@@ -1,6 +1,6 @@
 package com.yupi.yuaiagent.controller;
 
-import com.yupi.yuaiagent.agent.YuManus;
+import com.yupi.yuaiagent.agent.CcxManus;
 import com.yupi.yuaiagent.app.LoveApp;
 import jakarta.annotation.Resource;
 import org.springframework.ai.chat.model.ChatModel;
@@ -99,7 +99,7 @@ public class AiController {
      */
     @GetMapping("/manus/chat")
     public SseEmitter doChatWithManus(String message) {
-        YuManus yuManus = new YuManus(allTools, dashscopeChatModel);
-        return yuManus.runStream(message);
+        CcxManus ccxManus = new CcxManus(allTools, dashscopeChatModel);
+        return ccxManus.runStream(message);
     }
 }

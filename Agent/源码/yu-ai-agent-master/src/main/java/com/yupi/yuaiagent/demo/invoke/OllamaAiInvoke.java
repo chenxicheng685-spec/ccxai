@@ -14,14 +14,14 @@ import org.springframework.stereotype.Component;
 //@Component
 public class OllamaAiInvoke implements CommandLineRunner {
 
-    @Resource
-    private ChatModel ollamaChatModel;
+  @Resource
+  private ChatModel ollamaChatModel;
 
-    @Override
-    public void run(String... args) throws Exception {
-        AssistantMessage assistantMessage = ollamaChatModel.call(new Prompt("你好，我是鱼皮"))
-                .getResult()
-                .getOutput();
-        System.out.println(assistantMessage.getText());
-    }
+  @Override
+  public void run(String... args) throws Exception {
+    AssistantMessage assistantMessage = ollamaChatModel.call(new Prompt("你好，我是ccx"))
+        .getResult()
+        .getOutput();
+    System.out.println(assistantMessage.getText());
+  }
 }
