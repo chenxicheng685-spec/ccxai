@@ -14,18 +14,18 @@ import java.util.List;
 @Component
 public class MultiQueryExpanderDemo {
 
-    private final ChatClient.Builder chatClientBuilder;
+  private final ChatClient.Builder chatClientBuilder;
 
-    public MultiQueryExpanderDemo(ChatModel dashscopeChatModel) {
-        this.chatClientBuilder = ChatClient.builder(dashscopeChatModel);
-    }
+  public MultiQueryExpanderDemo(ChatModel dashscopeChatModel) {
+    this.chatClientBuilder = ChatClient.builder(dashscopeChatModel);
+  }
 
-    public List<Query> expand(String query) {
-        MultiQueryExpander queryExpander = MultiQueryExpander.builder()
-                .chatClientBuilder(chatClientBuilder)
-                .numberOfQueries(3)
-                .build();
-        List<Query> queries = queryExpander.expand(new Query("谁是程序员鱼皮啊？"));
-        return queries;
-    }
+  public List<Query> expand(String query) {
+    MultiQueryExpander queryExpander = MultiQueryExpander.builder()
+        .chatClientBuilder(chatClientBuilder)
+        .numberOfQueries(3)
+        .build();
+    List<Query> queries = queryExpander.expand(new Query("谁是程序员ccx啊？"));
+    return queries;
+  }
 }
